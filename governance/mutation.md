@@ -29,7 +29,9 @@ Any agent may write where its tools permit, subject to explicit user approval un
 
 ## GitHub credentials
 
-- Give `engine/`, `agents/`, and every first-party independent repo within either its own distinct fine-grained GitHub token, restricted to that GitHub repo and the permissions needed for the approved work.
-- Keep credential configuration in each repo's local Git config and its token in a dedicated private, untracked credential store. Reset inherited credential helpers, enable `credential.useHttpPath`, and configure only that repo's credential store.
-- Never share tokens between repos, including parents and nested repos. Keep tokens out of tracked files, remote URLs, global configuration, and shared credential stores or environments. Do not fall back to another repo's or a global credential.
-- Before authenticated GitHub operations, verify that the selected credentials belong to the intended repo and meet these restrictions. If credentials are missing or their scope cannot be verified, stop and report the required setup or verification.
+- Use fine-grained GitHub tokens limited to the repos they serve and the permissions the approved work needs:
+  - `engine/`, `agents/`, and other first-party independent repos: one token per repo.
+  - Independent repos under `agents/skills/` and `agents/plugins/`: one shared skills-plugins token covering exactly those repos. Add each new repo to its selection before use.
+- Configure each repo in its local Git config: reset inherited credential helpers, enable `credential.useHttpPath`, and use only its own private, untracked store in `.git/`. When rotating the shared token, update every member repo's store.
+- Keep tokens out of tracked files, remote URLs, global config, and shared stores or environments; never fall back to another repo's or a global credential.
+- Before authenticated GitHub operations, confirm the credentials are the intended repo's assigned token, its selection covers that repo, and its permissions fit the work. If credentials are missing or unverifiable, stop and report the needed setup.
