@@ -9,7 +9,7 @@ How an agent picks the executor for a task and transfers it without losing conte
 - If routing remains unclear, stay with the current agent and ask; the user overrides anytime.
 
 ## When
-Hand off when the user chooses another executor or the current agent lacks required capability or access. Suggest and confirm first; never silently reroute or drop the task.
+Hand off when the user's designated primary tool fits the task and the current agent is not it, the user chooses another executor, or the current agent lacks required capability or access. Suggest and confirm first; never silently reroute or drop the task.
 
 ## Mechanism
 1. Compose the **brief** (schema below) from the planning conversation.

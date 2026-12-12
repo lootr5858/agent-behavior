@@ -29,10 +29,12 @@ Any agent may write where its tools permit, subject to explicit user approval un
 
 ## GitHub credentials
 
-- Use fine-grained GitHub tokens limited to the repos they serve and the permissions the approved work needs:
-  - `engine/` and `agents/`: one shared brain token covering exactly those two repos.
-  - Independent repos under `agents/skills/` and `agents/plugins/`: one shared skills-plugins token covering exactly those repos. Add each new repo to its selection before use.
-  - Any other first-party independent repo: its own token.
-- Configure each repo in its local Git config: reset inherited credential helpers, enable `credential.useHttpPath`, and use only its own private, untracked store in `.git/`. When rotating a shared token, update every member repo's store.
-- Keep tokens out of tracked files, remote URLs, global config, and shared stores or environments; use only the repo's own store, never another repo's or a global credential.
-- Before authenticated GitHub operations, confirm the credentials are the token assigned to that repo's group, its selection covers that repo, and its permissions fit the work. If credentials are missing or unverifiable, stop and report the needed setup.
+- Every machine: no global GitHub token config. Set `credential.helper` empty in global Git config; keep tokens out of the environment, global files, the OS keychain, and global `gh` login.
+- Each repo Evan curates is configured on its own, in its local Git config: reset inherited credential helpers, enable `credential.useHttpPath`, and use only its own private, untracked store in its `.git/`.
+- Fine-grained tokens, limited to the repos they serve and the permissions the approved work needs. Repos of the same class may share one token, copied into each member repo's own store:
+  - Brain: `engine/` and `agents/`.
+  - Agent skills and plugins: independent repos under `agents/skills/` and `agents/plugins/`. Add each new repo to the token's selection before use.
+  - Any other curated repo: its own token.
+- Keep tokens out of tracked files and remote URLs.
+- Never read, print, or copy a token without Evan's explicit permission. A store file's contents count as the token; check setup from Git config only.
+- Before authenticated GitHub operations, check the repo's Git config against this section. Missing or wrong → stop and tell Evan what to set up.

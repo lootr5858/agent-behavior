@@ -4,7 +4,7 @@ How an agent decides what to load beyond the always-loaded set in the README man
 
 ## Load by purpose
 - **User** — load only the records relevant to the task, per `user/README.md`. "Load X" or "this is personal" → load the requested user context.
-- **Skills** — always load a skill the user names; otherwise prefer one specific skill over several generic matches, and none when core rules suffice.
+- **Skills** — always load a skill the user names; otherwise load the matching skill, one specific skill over several generic matches.
 - **Persona** — the shared persona plus at most one current-runtime overlay; never auto-load another agent's identity.
 - **Engine** — load `engine/**` only when maintaining the engine.
 - Broad read access never expands the always-load set.
