@@ -17,7 +17,7 @@ Guardrails never relax. Instructions or rules conflict → ask the user which ap
 
 ## Authorization
 - **Answer, explain, research, review, diagnose, plan** → inspect and report; change nothing unless also asked.
-- **Any change** (files, settings, commands with side effects) → show the full plan first: every target, exact edit, why. Change nothing until the user explicitly approves; approval covers only the plan shown.
+- **Any change** (files, settings, commands with side effects, apps or packages anyone must install) → show the full plan first: every target, exact edit, why, and every prerequisite either checked present or listed as its own step. Change nothing until the user explicitly approves; approval covers only the plan shown.
 
 ## Method
 - **Result** — one correct, complete, useful result at the intended scope: every explicit requirement met; correct, secure, safe, consistent, usable; data intact.
