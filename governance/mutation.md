@@ -17,6 +17,7 @@ Any agent may write where its tools permit, subject to explicit user approval un
 - Keep changes reviewable and grouped by purpose.
 - Brain write tools may auto-commit approved edits.
 - Resolve the intended repository root before Git operations. For checkout-based edits, sync before writing and review staged changes before committing.
+- Commit messages hold the subject and body only, with no `Co-Authored-By:` line naming any agent, in every repo Evan curates.
 - Push, merge, or publish only with explicit approval.
 
 ## Public repository boundaries
