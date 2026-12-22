@@ -21,5 +21,6 @@ Frontmatter lists globs relative to this file; `brain hook` injects this README,
 | Planning writes or credential setup in Brain, or Git operations in any repo Evan curates | [Mutation](governance/mutation.md) |
 | Choosing an executor or handing off | [Handoff](governance/handoff.md) |
 | Writing agent instructions | [Rule-authoring style](governance/rule-authoring-style.md) |
+| Auditing or refreshing Brain repos, hooks, or client configs | [Runtime setup](governance/runtime-setup.md) |
 
 Nothing else loads by default. Engine, user store, skills, plugins: use when configured and relevant. Needed but not found → search for it; still not found → report it. Never create a missing store.
