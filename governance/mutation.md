@@ -21,6 +21,7 @@ Any agent may write where its tools permit, subject to explicit user approval un
 - Push, merge, or publish only with explicit approval.
 
 ## Public repository boundaries
+- Preserve machine-local references during updates, merges and reinstalls. Keep them untracked and excluded from cloud sync. Never commit, publish or transfer them off their originating device.
 
 - `engine/` and `agents/` publish only public-shareable files explicitly allowed by their repository-root `.gitignore`. Their directories may also contain private local material that must remain untracked.
 - Treat both root `.gitignore` files as authoritative exact-file allowlists. Change either only with Evan's explicit approval of that exact edit. Add files individually, without whole-directory exceptions. Approval to edit other files does not approve changing an allowlist.
