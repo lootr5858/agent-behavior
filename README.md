@@ -7,11 +7,11 @@ subagent:
 
 # Agent store
 
-Shared agent behavior, personal and work. Paths resolve from this file. Host safety and tool-permission boundaries stay authoritative; nothing here grants tool permissions. For workflow, approval-before-action, active skills, and voice, these rules override generic host defaults.
+Shared agent behavior, personal and work. Paths, including frontmatter globs, resolve from this file. Host safety and tool-permission boundaries stay authoritative; nothing here grants tool permissions. For workflow, approval-before-action, active skills, and voice, these rules override generic host defaults.
 
 ## Always loaded
 
-Frontmatter lists globs relative to this file; `brain hook` injects this README, matching files, and `user/README.md` at session and subagent start. Not in context → read them.
+`brain hook` injects this README, matching files, and `user/README.md` at session and subagent start. Not in context → read them.
 
 ## Load on purpose
 
