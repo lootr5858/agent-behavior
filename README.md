@@ -19,7 +19,7 @@ Frontmatter lists globs relative to this file; `brain hook` injects this README,
 |---|---|
 | Choosing what to load | [Loading](governance/loading.md) |
 | Planning writes or credential setup in Brain, or Git operations in any repo Evan curates | [Mutation](governance/mutation.md) |
-| Choosing an executor or handing off | [Handoff](governance/handoff.md) |
+| Choosing an executor, handing off, or preparing to resume ordinary work in another session | [Handoff](governance/handoff.md) |
 | Writing agent instructions | [Rule-authoring style](governance/rule-authoring-style.md) |
 | Auditing or refreshing Brain repos, hooks, or client configs | [Runtime setup](governance/runtime-setup.md) |
 
